@@ -11,13 +11,13 @@ crypto actually happens: inside the process.**
 
 ## How it works
 
-| | |
-|---|---|
-| <img src="assets/icon-policy.svg" width="40"> | **Policy as code.** A YAML profile is compiled into a signed binary policy (ECDSA P-384, with rollback protection and expiry). |
-| <img src="assets/icon-provider.svg" width="40"> | **OpenSSL 3 provider.** Every OpenSSL 3 process loads it, and it allows, denies or audits each algorithm, key size and TLS parameter. No fork of OpenSSL, and no rebuild of your apps. |
-| <img src="assets/icon-cli.svg" width="40"> | **Native configuration.** System crypto policies, libssl settings and Java security properties are generated from the same policy, so every layer agrees. |
-| <img src="assets/icon-java.svg" width="40"> | **Java** *(planned)*. A generated `java.security`, plus a runtime agent for Java 8 through the latest release. |
-| <img src="assets/icon-audit.svg" width="40"> | **Audit.** Every decision is logged with the calling process, chained into a tamper-evident log, and exported as metrics. |
+<table>
+  <tr><td width="56" align="center"><img src="assets/icon-policy.svg" width="40"></td><td><b>Policy as code.</b> A YAML profile is compiled into a signed binary policy (ECDSA P-384, with rollback protection and expiry).</td></tr>
+  <tr><td width="56" align="center"><img src="assets/icon-provider.svg" width="40"></td><td><b>OpenSSL 3 provider.</b> Every OpenSSL 3 process loads it, and it allows, denies or audits each algorithm, key size and TLS parameter. No fork of OpenSSL, and no rebuild of your apps.</td></tr>
+  <tr><td width="56" align="center"><img src="assets/icon-cli.svg" width="40"></td><td><b>Native configuration.</b> System crypto policies, libssl settings and Java security properties are generated from the same policy, so every layer agrees.</td></tr>
+  <tr><td width="56" align="center"><img src="assets/icon-java.svg" width="40"></td><td><b>Java</b> <i>(planned)</i>. A generated <code>java.security</code>, plus a runtime agent for Java 8 through the latest release.</td></tr>
+  <tr><td width="56" align="center"><img src="assets/icon-audit.svg" width="40"></td><td><b>Audit.</b> Every decision is logged with the calling process, chained into a tamper-evident log, and exported as metrics.</td></tr>
+</table>
 
 <p align="center">
   <img src="assets/scene-allow.svg" width="32%" alt="allow">
