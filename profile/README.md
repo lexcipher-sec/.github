@@ -14,7 +14,7 @@ crypto actually happens: inside the process.**
 | Repository | What it does | Latest |
 |---|---|---|
 | [**lexcipher-openssl**](https://github.com/lexcipher-sec/lexcipher-openssl) | OpenSSL 3 provider, guard and tooling. It writes and signs the policy, and enforces it in every OpenSSL 3 process. | [0.3.0](https://github.com/lexcipher-sec/lexcipher-openssl/releases) |
-| [**lexcipher-java**](https://github.com/lexcipher-sec/lexcipher-java) | Java agent. It applies the same policy to the JCA and Bouncy Castle, on Java 8 and later. | [0.1.0-alpha.3](https://github.com/lexcipher-sec/lexcipher-java/releases) |
+| [**lexcipher-java**](https://github.com/lexcipher-sec/lexcipher-java) | Java agent. It applies the same policy to the JCA and Bouncy Castle, on Java 8 and later. | [0.1.0-alpha.4](https://github.com/lexcipher-sec/lexcipher-java/releases) |
 | [renovate-config](https://github.com/lexcipher-sec/renovate-config) | The organization's dependency update policy. | |
 
 ## How it works
@@ -39,8 +39,8 @@ crypto actually happens: inside the process.**
   x86_64 and arm64, tarballs for other distributions, and a container image
   (`ghcr.io/lexcipher-sec/lexcipher-openssl`). The default and FIPS backends and pkcs11-provider
   are tested.
-- **Java 8 to 26** with RPM and DEB packages, or a tarball for images without a package
-  manager. Alpine (musl) packages come with the next release.
+- **Java 8 to 26** on glibc and Alpine (musl), with RPM, DEB and APK packages, or a tarball
+  for images without a package manager.
 - **Kubernetes and OpenShift.** `policy.bin` reaches a non-root Pod without privileges: baked
   into the image, or from a `Secret` or `ConfigMap` with `subPath`
   ([guide](https://github.com/lexcipher-sec/lexcipher-java/blob/main/docs/kubernetes.md)). Both
@@ -73,9 +73,9 @@ Pre-release (0.x). Both projects work and are tested in CI on every pull request
 policy format, the YAML schema and the CLIs may still change between minor releases; each
 project's changelog lists the breaking changes and the upgrade order.
 
-lexcipher-openssl 0.3.0 writes policy format v3. lexcipher-java 0.1.0-alpha.3 reads format v2
-(lexcipher-openssl 0.2.x); support for v3 is in review. Use matching versions when Java and
-OpenSSL share one `policy.bin`.
+lexcipher-openssl 0.3 and lexcipher-java 0.1.0-alpha.4 share policy format v3, so one
+`policy.bin` serves both. Earlier releases use format v2 (lexcipher-openssl 0.2.x,
+lexcipher-java up to 0.1.0-alpha.3); upgrade the two together.
 
 Please report vulnerabilities privately, as described in each repository's `SECURITY.md`.
 
