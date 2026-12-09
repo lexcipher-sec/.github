@@ -13,8 +13,8 @@ crypto actually happens: inside the process.**
 
 | Repository | What it does | Latest |
 |---|---|---|
-| [**lexcipher-openssl**](https://github.com/lexcipher-sec/lexcipher-openssl) | OpenSSL 3 provider, guard and tooling. It writes and signs the policy, and enforces it in every OpenSSL 3 process. | [0.3.0](https://github.com/lexcipher-sec/lexcipher-openssl/releases) |
-| [**lexcipher-java**](https://github.com/lexcipher-sec/lexcipher-java) | Java agent. It applies the same policy to the JCA and Bouncy Castle, on Java 8 and later. | [0.1.0-alpha.4](https://github.com/lexcipher-sec/lexcipher-java/releases) |
+| [**lexcipher-openssl**](https://github.com/lexcipher-sec/lexcipher-openssl) | OpenSSL 3 provider, guard and tooling. It writes and signs the policy, and enforces it in every OpenSSL 3 process. | [0.3.1](https://github.com/lexcipher-sec/lexcipher-openssl/releases) |
+| [**lexcipher-java**](https://github.com/lexcipher-sec/lexcipher-java) | Java agent. It applies the same policy to the JCA and Bouncy Castle, on Java 8 and later. | [0.1.0-alpha.5](https://github.com/lexcipher-sec/lexcipher-java/releases) |
 | [renovate-config](https://github.com/lexcipher-sec/renovate-config) | The organization's dependency update policy. | |
 
 ## How it works
@@ -22,7 +22,7 @@ crypto actually happens: inside the process.**
 <table>
   <tr><td width="56" align="center"><img src="assets/icon-policy.svg" width="40"></td><td><b>Policy as code.</b> A YAML profile is compiled by <code>lexcipherctl</code> into a signed binary <code>policy.bin</code> (ECDSA P-384), with an epoch for rollback protection and an expiry. <code>lexcipherctl apply</code> installs it and refuses an older one.</td></tr>
   <tr><td width="56" align="center"><img src="assets/icon-provider.svg" width="40"></td><td><b>OpenSSL 3 provider.</b> Loaded in front of <code>default</code> or <code>fips</code>, it allows, denies or audits each algorithm, key size, padding, curve, TLS group and signature algorithm, and the digests that sign certificate chains. No fork of OpenSSL, and no rebuild of your apps. An optional guard closes the paths a provider can't see: the deprecated low-level APIs, loading <code>default</code> directly, and <code>OPENSSL_CONF</code> overrides.</td></tr>
-  <tr><td width="56" align="center"><img src="assets/icon-java.svg" width="40"></td><td><b>Java agent.</b> <code>-javaagent:lexcipher-agent.jar</code> decides every algorithm and key at the point the JCA or Bouncy Castle picks it, using the same policy and the same rule engine as OpenSSL. A denied call fails with the exception the API already declares. It is tested on Temurin 8, 11, 17, 21, 25 and 26 and inside Keycloak.</td></tr>
+  <tr><td width="56" align="center"><img src="assets/icon-java.svg" width="40"></td><td><b>Java agent.</b> <code>-javaagent:lexcipher-agent.jar</code> decides every algorithm and key at the point the JCA or Bouncy Castle picks it, using the same policy and the same rule engine as OpenSSL. A denied call fails with the exception the API already declares. It is tested on Temurin 8, 11, 17, 21, 25 and 26, inside Keycloak and in a Spring Boot 3 application.</td></tr>
   <tr><td width="56" align="center"><img src="assets/icon-cli.svg" width="40"></td><td><b>Native configuration.</b> The same policy generates system crypto policies, libssl settings (protocol versions, cipher suites) and <code>java.security</code> properties, so every layer agrees, including JVMs that can't run the agent.</td></tr>
   <tr><td width="56" align="center"><img src="assets/icon-audit.svg" width="40"></td><td><b>Audit.</b> Every rule can run in <code>audit</code> mode before it is enforced. <code>lexcipher-auditd</code> collects each decision with the calling process, writes a hash-chained log and exports Prometheus metrics.</td></tr>
 </table>
@@ -73,7 +73,7 @@ Pre-release (0.x). Both projects work and are tested in CI on every pull request
 policy format, the YAML schema and the CLIs may still change between minor releases; each
 project's changelog lists the breaking changes and the upgrade order.
 
-lexcipher-openssl 0.3 and lexcipher-java 0.1.0-alpha.4 share policy format v3, so one
+lexcipher-openssl 0.3.x and lexcipher-java 0.1.0-alpha.4 and later share policy format v3, so one
 `policy.bin` serves both. Earlier releases use format v2 (lexcipher-openssl 0.2.x,
 lexcipher-java up to 0.1.0-alpha.3); upgrade the two together.
 
